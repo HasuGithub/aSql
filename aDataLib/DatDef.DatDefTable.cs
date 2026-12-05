@@ -258,7 +258,7 @@ public class DatDefTable : IDisposable
 
   public DatDefTableField? GetFieldByName(string? fieldName)
   {
-    return Fields.FirstOrDefault(f => f.Name == fieldName);
+    return Fields.FirstOrDefault(f => f.Name.ToLower() == fieldName?.ToLower());
   }
 
   public class DatDefTableField(

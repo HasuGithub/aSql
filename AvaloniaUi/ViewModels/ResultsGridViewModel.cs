@@ -54,7 +54,7 @@ public sealed class ResultsGridViewModel : ViewModelBase
 
   private void SynchronizeRowAndDatDef(DynamicRowWrapper dRow)
   {
-    if (SelectedItem is null || _currDatDef is null) return;
+    if (SelectedItem is null || ReaderDatDef is null || _currDatDef is null) return;
     foreach (var col in dRow.Data.Keys)
     {
       var field = _currDatDef.AllFields.Values.FirstOrDefault(f =>
@@ -62,6 +62,11 @@ public sealed class ResultsGridViewModel : ViewModelBase
       if (field == null) continue;
       field.Value = dRow[col];
       field.ValueOld = field.Value;
+      var fieldR = ReaderDatDef.AllFields.Values.FirstOrDefault(f =>
+        string.Equals(f.Name, col, StringComparison.CurrentCultureIgnoreCase));
+      if (fieldR == null) continue;
+      fieldR.Value = dRow[col];
+      fieldR.ValueOld = field.Value;
     }
   }
 
